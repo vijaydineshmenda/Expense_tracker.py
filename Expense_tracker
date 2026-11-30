@@ -1,0 +1,29 @@
+expenses = []
+
+def add_expense():
+    item = input("Em konnav? (ex: Food): ")
+    amount = int(input("Entha? (ex: 200): "))
+    expenses.append({"item": item, "amount": amount})
+    print("Added! ✅")
+
+def show_expenses():
+    print("\n--- Nee Expenses ---")
+    total = 0
+    for e in expenses:
+        print(f"{e['item']} - Rs.{e['amount']}")
+        total += e['amount']
+    print(f"Total: Rs.{total}")
+
+while True:
+    print("\n1. Add Expense")
+    print("2. Show Expenses")
+    print("3. Exit")
+    choice = input("Choose: ")
+
+    if choice == "1":
+        add_expense()
+    elif choice == "2":
+        show_expenses()
+    elif choice == "3":
+        print("Bye!")
+        break
